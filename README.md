@@ -1,5 +1,9 @@
 # Priva
 
+[![CI](https://github.com/buenor877-ux/priva/actions/workflows/ci.yml/badge.svg)](https://github.com/buenor877-ux/priva/actions/workflows/ci.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=buenor877-ux_priva&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=buenor877-ux_priva)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=buenor877-ux_priva&metric=coverage)](https://sonarcloud.io/summary/new_code?id=buenor877-ux_priva)
+
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
 > **Em construção.** Ainda não oculta nada: o projeto está na fundação (marco 1). Não use em um sistema real.
