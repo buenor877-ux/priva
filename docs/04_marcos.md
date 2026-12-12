@@ -16,11 +16,11 @@ As semanas são estimativas.
 | 9 | `priva-guard` | 1 a 2 |
 
 ## Marco 1. Fundação
-- [ ] Repositório Git com `.gitignore`
-- [ ] Projeto Python com `pyproject.toml`, Ruff e pytest
-- [ ] Um teste de exemplo
-- [ ] GitHub Actions rodando os testes
-- [ ] SonarCloud ligado ao repositório público, com selo no README
+- [x] Repositório Git com `.gitignore`
+- [x] Projeto Python com `pyproject.toml`, Ruff e pytest
+- [x] Um teste de exemplo
+- [x] GitHub Actions rodando os testes
+- [x] SonarCloud ligado ao repositório público, com selo no README
 
 **Pronto quando:** o teste passa no seu computador e no GitHub, e o SonarCloud mostra o resultado.
 
