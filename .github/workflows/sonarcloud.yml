@@ -1,0 +1,39 @@
+name: SonarCloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analise:
+    name: Análise de qualidade
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - name: Avisar se o SONAR_TOKEN não estiver configurado
+        if: env.SONAR_TOKEN == ''
+        run: echo "::warning::SONAR_TOKEN não configurado; análise pulada."
+
+      - uses: actions/checkout@v5
+        if: env.SONAR_TOKEN != ''
+        with:
+          fetch-depth: 0 # o Sonar precisa do histórico para saber o que é código novo
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        if: env.SONAR_TOKEN != ''
+        with:
+          python-version: "3.14"
+
+      - name: Testar com cobertura
+        if: env.SONAR_TOKEN != ''
+        run: |
+          uv sync --locked --no-build --project python
+          uv run --no-sync --project python pytest python --cov=priva --cov-config=python/pyproject.toml --cov-report=xml:coverage.xml
+
+      - name: Enviar análise
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
