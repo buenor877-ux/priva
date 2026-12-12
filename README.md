@@ -1,0 +1,34 @@
+# Priva
+
+Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
+
+> **Em construção.** Ainda não oculta nada: o projeto está na fundação (marco 1). Não use em um sistema real.
+
+## Objetivo
+Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.
+
+```text
+Antes:  Erro no cadastro do CPF 123.456.789-09
+Depois: Erro no cadastro do CPF [CPF:a3f9]
+```
+
+## Limites
+- **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
+- Não encontra sozinho informação em texto livre, como um diagnóstico.
+- Usa somente dados fictícios neste repositório.
+
+## Documentos
+- [Visão](docs/01_visao.md)
+- [Requisitos](docs/02_requisitos.md)
+- [Arquitetura](docs/03_arquitetura.md)
+- [Marcos](docs/04_marcos.md)
+
+## Como desenvolver
+Pré-requisitos: Python 3.12 ou mais novo e uv.
+
+```powershell
+py -m uv run --project python python -m pytest python
+```
+
+## Licença
+[MIT](LICENSE)

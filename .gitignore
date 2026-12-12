@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+dist/
+build/
+*.egg-info/
+
+# .NET (marco 8)
+bin/
+obj/
+
+# Segredos e logs: nunca vão para o Git
+.env
+*.log
