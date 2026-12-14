@@ -1,0 +1,35 @@
+{
+  "sobre": "Casos de teste do e-mail (RF04). Somente endereços fictícios, nos domínios de exemplo.",
+  "ocultar": [
+    {
+      "descricao": "e-mail simples, exemplo do RF04",
+      "entrada": "Enviado para maria@exemplo.com",
+      "esperado": "Enviado para [EMAIL]"
+    },
+    {
+      "descricao": "ponto, mais e domínio .com.br",
+      "entrada": "Login de maria.teste+log@exemplo.com.br falhou",
+      "esperado": "Login de [EMAIL] falhou"
+    },
+    {
+      "descricao": "letras maiúsculas",
+      "entrada": "Usuário MARIA@EXEMPLO.COM bloqueado",
+      "esperado": "Usuário [EMAIL] bloqueado"
+    },
+    {
+      "descricao": "entre sinais de menor e maior",
+      "entrada": "De: Maria <maria@exemplo.org>",
+      "esperado": "De: Maria <[EMAIL]>"
+    },
+    {
+      "descricao": "ponto final da frase não faz parte do e-mail",
+      "entrada": "Responda para joao_silva@exemplo.net.",
+      "esperado": "Responda para [EMAIL]."
+    },
+    {
+      "descricao": "dois e-mails",
+      "entrada": "de ana@exemplo.com para bia@exemplo.com",
+      "esperado": "de [EMAIL] para [EMAIL]"
+    }
+  ]
+}

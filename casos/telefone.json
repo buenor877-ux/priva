@@ -1,0 +1,45 @@
+{
+  "sobre": "Casos de teste do telefone (RF05). Somente números fictícios.",
+  "ocultar": [
+    {
+      "descricao": "celular com DDD entre parênteses, exemplo do RF05",
+      "entrada": "Ligar para (45) 99999-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "fixo com DDD entre parênteses",
+      "entrada": "Ligar para (45) 3333-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "sem espaço depois do DDD",
+      "entrada": "Ligar para (45)99999-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "DDD sem parênteses",
+      "entrada": "Ligar para 45 99999-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "com código do país",
+      "entrada": "Ligar para +55 45 99999-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "com código do país e parênteses",
+      "entrada": "Ligar para +55 (45) 99999-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "celular sem DDD",
+      "entrada": "Ligar para 99999-0000",
+      "esperado": "Ligar para [TELEFONE]"
+    },
+    {
+      "descricao": "celular sem traço",
+      "entrada": "Ligar para (45) 999990000",
+      "esperado": "Ligar para [TELEFONE]"
+    }
+  ]
+}
