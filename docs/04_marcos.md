@@ -25,9 +25,9 @@ As semanas são estimativas.
 **Pronto quando:** o teste passa no seu computador e no GitHub, e o SonarCloud mostra o resultado.
 
 ## Marco 2. Núcleo com CPF
-- [ ] Arquivo de casos de teste (entrada e saída esperada)
-- [ ] Função que confere o dígito verificador do CPF (**o Leonardo escreve**)
-- [ ] RF01 e RF02
+- [x] Arquivo de casos de teste (entrada e saída esperada)
+- [x] Função que confere o dígito verificador do CPF (escrita por Claude e Copilot; **o Leonardo estudou, comentou e explicou**)
+- [x] RF01 e RF02
 
 **Pronto quando:** 100% dos casos de CPF passam e você explica a função sem ler.
 

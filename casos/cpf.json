@@ -1,0 +1,77 @@
+{
+  "sobre": "Casos de teste do CPF. Usados pelo Python e, no marco 8, pelo C#. Somente CPFs fictícios, de sequências óbvias.",
+  "digito_verificador": [
+    {"descricao": "CPF de exemplo clássico", "numeros": "12345678909", "valido": true},
+    {"descricao": "outra sequência válida", "numeros": "11144477735", "valido": true},
+    {"descricao": "sequência decrescente válida", "numeros": "98765432100", "valido": true},
+    {"descricao": "começa com zeros", "numeros": "00000000191", "valido": true},
+    {"descricao": "os dois dígitos errados", "numeros": "12345678900", "valido": false},
+    {"descricao": "só o segundo dígito errado", "numeros": "11144477736", "valido": false},
+    {"descricao": "só o primeiro dígito errado", "numeros": "98765432110", "valido": false},
+    {"descricao": "exemplo do RF02", "numeros": "11111111101", "valido": false},
+    {"descricao": "todos os números iguais passam na conta, mas não são CPF", "numeros": "11111111111", "valido": false},
+    {"descricao": "menos de 11 números", "numeros": "1234567890", "valido": false}
+  ],
+  "ocultar": [
+    {
+      "requisito": "RF01",
+      "descricao": "CPF com pontos e traço",
+      "entrada": "Erro no cadastro do CPF 123.456.789-09",
+      "esperado": "Erro no cadastro do CPF [CPF]"
+    },
+    {
+      "requisito": "RF01",
+      "descricao": "CPF com pontos e traço e dígito errado continua [CPF] (ADR 0002)",
+      "entrada": "CPF 123.456.789-00 recusado",
+      "esperado": "CPF [CPF] recusado"
+    },
+    {
+      "requisito": "RF01",
+      "descricao": "CPF colado em pontuação",
+      "entrada": "Cliente (CPF: 111.444.777-35).",
+      "esperado": "Cliente (CPF: [CPF])."
+    },
+    {
+      "requisito": "RF01",
+      "descricao": "dois CPFs na mesma frase",
+      "entrada": "Troca de 123.456.789-09 para 987.654.321-00",
+      "esperado": "Troca de [CPF] para [CPF]"
+    },
+    {
+      "requisito": "RF02",
+      "descricao": "11 números seguidos com dígito certo",
+      "entrada": "Busca por 12345678909 falhou",
+      "esperado": "Busca por [CPF] falhou"
+    },
+    {
+      "requisito": "RF02",
+      "descricao": "11 números seguidos com dígito errado",
+      "entrada": "Busca por 11111111101 falhou",
+      "esperado": "Busca por [NUMERO] falhou"
+    },
+    {
+      "requisito": "RF02",
+      "descricao": "11 números separados por espaços, dígito certo",
+      "entrada": "Documento 111 444 777 35 enviado",
+      "esperado": "Documento [CPF] enviado"
+    },
+    {
+      "requisito": "RF02",
+      "descricao": "11 números separados por espaços, dígito errado",
+      "entrada": "Documento 123 456 789 00 enviado",
+      "esperado": "Documento [NUMERO] enviado"
+    },
+    {
+      "requisito": "alarme falso",
+      "descricao": "texto sem números não muda",
+      "entrada": "Usuário entrou no sistema",
+      "esperado": "Usuário entrou no sistema"
+    },
+    {
+      "requisito": "alarme falso",
+      "descricao": "número com 10 dígitos não é CPF",
+      "entrada": "Pedido 1234567890 criado",
+      "esperado": "Pedido 1234567890 criado"
+    }
+  ]
+}
