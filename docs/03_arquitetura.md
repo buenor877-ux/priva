@@ -44,9 +44,9 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0001. Agir na frase já montada](decisoes/0001-agir-na-frase-montada.md)
 - [0002. Números com cara de CPF são sempre ocultados](decisoes/0002-regra-dos-numeros.md)
 - [0003. Chave em variável de ambiente](decisoes/0003-chave-em-variavel-de-ambiente.md)
+- [0004. Ordem da procura e regras do CNPJ e do telefone](decisoes/0004-ordem-da-procura.md)
 
 ## A decidir durante a construção
 - Como o programador marca um campo sensível (RF06) e libera um campo (RF07).
-- Em que ordem o núcleo procura cada tipo (CNPJ, CPF, telefone, e-mail), para um não cortar o outro.
 - Tamanho do código estável: curto demais faz dois CPFs terem o mesmo código.
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

@@ -32,10 +32,10 @@ As semanas são estimativas.
 **Pronto quando:** 100% dos casos de CPF passam e você explica a função sem ler.
 
 ## Marco 3. Os outros dados
-- [ ] CNPJ, inclusive com letras (RF03)
-- [ ] E-mail (RF04)
-- [ ] Telefone (RF05)
-- [ ] Testes de alarme falso: textos comuns que não podem ser ocultados
+- [x] CNPJ, inclusive com letras (RF03)
+- [x] E-mail (RF04)
+- [x] Telefone (RF05)
+- [x] Testes de alarme falso: textos comuns que não podem ser ocultados
 
 **Pronto quando:** RF03 a RF05 passam, e a ordem de procura está registrada em um ADR.
 

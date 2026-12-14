@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Por enquanto só oculta CPF (marco 2). Não use em um sistema real.
+> **Em construção.** Já oculta CPF, CNPJ, e-mail e telefone em um texto (marco 3), mas ainda não está ligado ao log. Não use em um sistema real.
 
 ## Objetivo
 Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.

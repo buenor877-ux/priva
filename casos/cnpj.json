@@ -1,0 +1,52 @@
+{
+  "sobre": "Casos de teste do CNPJ (RF03), inclusive o CNPJ com letras. Usados pelo Python e, no marco 8, pelo C#. Somente CNPJs fictícios.",
+  "digito_verificador": [
+    {"descricao": "CNPJ só com números", "caracteres": "11222333000181", "valido": true},
+    {"descricao": "CNPJ com letras, exemplo do RF03", "caracteres": "12ABC34501DE35", "valido": true},
+    {"descricao": "começa com zeros", "caracteres": "00000000000191", "valido": true},
+    {"descricao": "só letras antes dos dígitos", "caracteres": "ABCDEFGHIJKL80", "valido": true},
+    {"descricao": "dígitos errados", "caracteres": "11222333000100", "valido": false},
+    {"descricao": "dígitos errados, com letras", "caracteres": "12ABC34501DE00", "valido": false},
+    {"descricao": "todos os números iguais", "caracteres": "11111111111111", "valido": false},
+    {"descricao": "letra minúscula não vale", "caracteres": "12abc34501de35", "valido": false},
+    {"descricao": "letra no lugar do dígito verificador", "caracteres": "12ABC34501DE3A", "valido": false},
+    {"descricao": "menos de 14 caracteres", "caracteres": "1122233300018", "valido": false}
+  ],
+  "ocultar": [
+    {
+      "descricao": "CNPJ com pontos, barra e traço",
+      "entrada": "Empresa 11.222.333/0001-81 cadastrada",
+      "esperado": "Empresa [CNPJ] cadastrada"
+    },
+    {
+      "descricao": "CNPJ com letras e pontuação",
+      "entrada": "Empresa 12.ABC.345/01DE-35 cadastrada",
+      "esperado": "Empresa [CNPJ] cadastrada"
+    },
+    {
+      "descricao": "com pontuação e dígito errado continua [CNPJ]",
+      "entrada": "CNPJ 11.222.333/0001-00 recusado",
+      "esperado": "CNPJ [CNPJ] recusado"
+    },
+    {
+      "descricao": "14 números seguidos com dígito certo",
+      "entrada": "Busca por 11222333000181",
+      "esperado": "Busca por [CNPJ]"
+    },
+    {
+      "descricao": "14 números seguidos com dígito errado",
+      "entrada": "Busca por 11222333000100",
+      "esperado": "Busca por [NUMERO]"
+    },
+    {
+      "descricao": "com letras e sem pontuação, dígito certo",
+      "entrada": "Busca por 12ABC34501DE35",
+      "esperado": "Busca por [CNPJ]"
+    },
+    {
+      "descricao": "com letras e sem pontuação, dígito errado: é um código qualquer",
+      "entrada": "Token ABCDEFGHIJKL12 expirou",
+      "esperado": "Token ABCDEFGHIJKL12 expirou"
+    }
+  ]
+}

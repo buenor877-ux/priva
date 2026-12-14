@@ -1,0 +1,44 @@
+{
+  "sobre": "Casos do núcleo inteiro: vários dados na mesma frase e textos comuns que não podem ser ocultados (alarme falso).",
+  "varios_dados": [
+    {
+      "descricao": "CPF que parece começo de e-mail: o e-mail inteiro some",
+      "entrada": "Contato 12345678909@exemplo.com",
+      "esperado": "Contato [EMAIL]"
+    },
+    {
+      "descricao": "CNPJ e CPF na mesma frase",
+      "entrada": "CNPJ 11222333000181 e CPF 12345678909",
+      "esperado": "CNPJ [CNPJ] e CPF [CPF]"
+    },
+    {
+      "descricao": "telefone e e-mail",
+      "entrada": "Ligue (45) 99999-0000 ou escreva para maria@exemplo.com",
+      "esperado": "Ligue [TELEFONE] ou escreva para [EMAIL]"
+    },
+    {
+      "descricao": "celular escrito só com números segue a regra dos 11 números (ADR 0002)",
+      "entrada": "Celular 45999990000",
+      "esperado": "Celular [NUMERO]"
+    },
+    {
+      "descricao": "todos os tipos juntos",
+      "entrada": "Cliente 123.456.789-09, empresa 12.ABC.345/01DE-35, fone (45) 3333-0000, maria@exemplo.com",
+      "esperado": "Cliente [CPF], empresa [CNPJ], fone [TELEFONE], [EMAIL]"
+    }
+  ],
+  "alarme_falso": [
+    {"descricao": "texto comum", "entrada": "Usuário entrou no sistema"},
+    {"descricao": "data e hora", "entrada": "Data 14/12/2026 às 12:30"},
+    {"descricao": "dinheiro", "entrada": "Total R$ 1.234,56"},
+    {"descricao": "versão", "entrada": "Versão 1.2.3"},
+    {"descricao": "endereço IP", "entrada": "Acesso do IP 192.168.0.1"},
+    {"descricao": "número de 10 dígitos", "entrada": "Pedido 1234567890 criado"},
+    {"descricao": "menção com arroba", "entrada": "Mencionado por @leonardo"},
+    {"descricao": "período de anos", "entrada": "Período 2020-2022"},
+    {"descricao": "protocolo com traço", "entrada": "Protocolo 2026-000123"},
+    {"descricao": "código com letras", "entrada": "Código ABC123"},
+    {"descricao": "sessão em letras minúsculas", "entrada": "Sessão 3f9a2b7c1d4e5f6a"},
+    {"descricao": "número decimal", "entrada": "Pi vale 3.14159"}
+  ]
+}
