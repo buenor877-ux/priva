@@ -6,7 +6,21 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Já oculta CPF, CNPJ, e-mail e telefone em um texto (marco 3), mas ainda não está ligado ao log. Não use em um sistema real.
+> **Em construção.** Já oculta CPF, CNPJ, e-mail e telefone no `logging` do Python (marco 4). Não use em um sistema real.
+
+## Como usar
+```python
+import logging
+from priva.log import proteger
+
+logging.basicConfig(filename="sistema.log")
+proteger()  # depois de configurar o log
+
+logging.error("CPF %s não encontrado", "123.456.789-09")
+# grava: CPF [CPF] não encontrado
+```
+
+Exemplo completo, com um erro de verdade: [`python/exemplos/cadastro.py`](python/exemplos/cadastro.py).
 
 ## Objetivo
 Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.

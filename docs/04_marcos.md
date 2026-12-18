@@ -40,9 +40,9 @@ As semanas são estimativas.
 **Pronto quando:** RF03 a RF05 passam, e a ordem de procura está registrada em um ADR.
 
 ## Marco 4. Encaixe no log do Python
-- [ ] `priva-log` ligado ao `logging`
-- [ ] Texto de exceção também ocultado (RF09)
-- [ ] Falha interna não grava o original (RF10)
+- [x] `priva-log` ligado ao `logging`
+- [x] Texto de exceção também ocultado (RF09)
+- [x] Falha interna não grava o original (RF10)
 
 **Pronto quando:** um programa de exemplo grava o log sem nenhum dado, com um erro de verdade no meio.
 
