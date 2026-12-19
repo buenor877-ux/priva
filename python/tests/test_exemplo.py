@@ -7,6 +7,9 @@ from pathlib import Path
 EXEMPLO = Path(__file__).resolve().parents[1] / "exemplos" / "cadastro.py"
 
 DADOS_DO_EXEMPLO = [
+    "Maria Teste",
+    "João Teste",
+    "Loja Exemplo",
     "123.456.789-09",
     "11144477735",
     "12.ABC.345/01DE-35",
@@ -34,5 +37,7 @@ def test_exemplo_grava_log_sem_dados(tmp_path, monkeypatch):
     gravado = arquivo.read_text(encoding="utf-8")
     assert "KeyError" in gravado, "o erro de verdade precisa aparecer no log"
     assert "[CPF]" in gravado
+    assert "'nome': '[OCULTO]'" in gravado
+    assert "numero_pedido: 12345678901" in gravado, "campo liberado continua (RF07)"
     for dado in DADOS_DO_EXEMPLO:
         assert dado not in gravado

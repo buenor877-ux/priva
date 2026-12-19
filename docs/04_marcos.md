@@ -47,8 +47,8 @@ As semanas são estimativas.
 **Pronto quando:** um programa de exemplo grava o log sem nenhum dado, com um erro de verdade no meio.
 
 ## Marco 5. Campos marcados e liberados
-- [ ] Ocultar campo marcado (RF06)
-- [ ] Liberar campo (RF07)
+- [x] Ocultar campo marcado (RF06)
+- [x] Liberar campo (RF07)
 
 **Pronto quando:** `nome: Maria Teste` some e o número de pedido liberado continua.
 
@@ -63,12 +63,17 @@ As semanas são estimativas.
 - [ ] Medir a lentidão (RNF03)
 - [ ] Conferir se o nome `priva` continua livre no PyPI e publicar
 
+- [ ] Aumentar a lista de campos padrão (nomes em inglês e mais dados pessoais) e **mostrar a lista no README**
+- [ ] Regra de contexto: ocultar o valor logo depois de `cnpj` e `telefone`, mesmo com dígito errado (ADR 0004)
+- [ ] Medir quantos valores não pessoais são ocultados pelos campos padrão (`nome`, `conta`)
+
 **Pronto quando:** em um computador limpo, instalar e proteger o primeiro log leva até 5 minutos (RNF02).
 
 ## Marco 8. C# e Serilog
 - [ ] Núcleo em C# passando nos mesmos casos de teste
 - [ ] `Priva.Serilog`
 - [ ] ADR: completar a redação da Microsoft ou não
+- [ ] Conferir se as regras de aspas, vírgula e campo liberado (`casos/campos.json`) saem iguais em C#
 
 **Pronto quando:** Python e C# dão a mesma saída para todos os casos, com a mesma chave.
 
@@ -77,3 +82,17 @@ As semanas são estimativas.
 - [ ] Rodar antes do commit e no GitHub Actions
 
 **Pronto quando:** um commit com CPF em um arquivo de teste é barrado.
+
+## Problemas conhecidos
+Cada problema achado em um marco entra aqui e no marco onde será resolvido. Assim os documentos e o código não divergem.
+
+| Achado em | Problema | Onde entra |
+|---|---|---|
+| Marco 3 (ADR 0004) | CNPJ com letras, errado e sem pontuação, aparece no log | Marco 7: regra de contexto |
+| Marco 3 (ADR 0004) | Telefone fixo sem DDD (`3333-0000`) não é ocultado | Marco 7: regra de contexto |
+| Marco 3 (ADR 0004) | Lista de alarmes falsos cresce | Sempre: cada caso novo entra em `casos/geral.json` |
+| Marco 5 (ADR 0005) | `nome` e `conta` ocultam valores que não são pessoais | Marco 7: medir; saída hoje é liberar o campo |
+| Marco 5 (ADR 0005) | Lista de campos só em português; quem não a conhece pode achar que tudo está coberto | Marco 7: ampliar e mostrar no README |
+| Marco 5 (ADR 0005) | Nome em texto livre não é achado; `nome: Silva, Maria` deixa `Maria` à mostra | Fica como limite no README (Marco 7) |
+| Marco 5 | `proteger()` chamado duas vezes ignorava a segunda chamada | **Resolvido no Marco 5** |
+| Marco 5 | Regras de aspas, vírgula e campo liberado ainda não existem em C# | Marco 8 |
