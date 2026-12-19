@@ -1,0 +1,143 @@
+{
+  "sobre": "Campos marcados (RF06) e liberados (RF07). 'padrao' usa só os campos que o Priva oculta sozinho. 'com_opcoes' passa também ocultar_campos_extra e liberar_campos. Todos os dados são fictícios.",
+  "padrao": [
+    {
+      "descricao": "RF06: nome com dois pontos",
+      "entrada": "nome: Maria Teste",
+      "esperado": "nome: [OCULTO]"
+    },
+    {
+      "descricao": "nome com igual e sem espaço",
+      "entrada": "nome=Maria",
+      "esperado": "nome=[OCULTO]"
+    },
+    {
+      "descricao": "maiúsculas e minúsculas contam como iguais",
+      "entrada": "NOME: Maria Teste",
+      "esperado": "NOME: [OCULTO]"
+    },
+    {
+      "descricao": "dicionário impresso, valor entre aspas",
+      "entrada": "{'nome': 'João Teste', 'cpf': '123.456.789-09'}",
+      "esperado": "{'nome': '[OCULTO]', 'cpf': '[CPF]'}"
+    },
+    {
+      "descricao": "JSON com aspas duplas",
+      "entrada": "{\"nome\": \"Maria Teste\", \"idade\": 30}",
+      "esperado": "{\"nome\": \"[OCULTO]\", \"idade\": 30}"
+    },
+    {
+      "descricao": "aspa escapada dentro do valor",
+      "entrada": "{'nome': 'Joana D\\'Arc Teste'}",
+      "esperado": "{'nome': '[OCULTO]'}"
+    },
+    {
+      "descricao": "o valor vai até a vírgula; o resto da frase continua",
+      "entrada": "nome: Maria Teste, cidade: Cascavel",
+      "esperado": "nome: [OCULTO], cidade: Cascavel"
+    },
+    {
+      "descricao": "espaços no fim do valor ficam fora",
+      "entrada": "nome: Maria Teste | pedido 7",
+      "esperado": "nome: [OCULTO] | pedido 7"
+    },
+    {
+      "descricao": "diagnóstico com e sem acento",
+      "entrada": "diagnóstico: gripe forte; diagnostico=asma",
+      "esperado": "diagnóstico: [OCULTO]; diagnostico=[OCULTO]"
+    },
+    {
+      "descricao": "dado bancário",
+      "entrada": "agencia: 1234 conta: 56789-0",
+      "esperado": "agencia: [OCULTO]"
+    },
+    {
+      "descricao": "campo marcado com CPF dentro: some tudo",
+      "entrada": "nome: Maria 123.456.789-09",
+      "esperado": "nome: [OCULTO]"
+    },
+    {
+      "descricao": "mais de um campo marcado na mesma linha",
+      "entrada": "nome: Maria; conta: 1234",
+      "esperado": "nome: [OCULTO]; conta: [OCULTO]"
+    }
+  ],
+  "alarme_falso": [
+    {
+      "descricao": "nome sem dois pontos nem igual é texto comum",
+      "entrada": "O nome do arquivo está errado"
+    },
+    {
+      "descricao": "nome_arquivo é outro campo",
+      "entrada": "nome_arquivo: relatorio.csv"
+    },
+    {
+      "descricao": "palavra que só termina em nome",
+      "entrada": "sobrenomes: dois"
+    },
+    {
+      "descricao": "contabilidade não é conta",
+      "entrada": "contabilidade: fechada"
+    },
+    {
+      "descricao": "campo comum com texto",
+      "entrada": "status: pago, pedido: 42"
+    }
+  ],
+  "com_opcoes": [
+    {
+      "descricao": "RF07: pedido liberado continua; sem liberar viraria [NUMERO]",
+      "entrada": "numero_pedido: 12345678901",
+      "liberar_campos": ["numero_pedido"],
+      "esperado": "numero_pedido: 12345678901"
+    },
+    {
+      "descricao": "o mesmo número sem liberar é ocultado",
+      "entrada": "numero_pedido: 12345678901",
+      "esperado": "numero_pedido: [NUMERO]"
+    },
+    {
+      "descricao": "liberado entre aspas",
+      "entrada": "{'numero_pedido': '12345678901', 'cpf': '123.456.789-09'}",
+      "liberar_campos": ["numero_pedido"],
+      "esperado": "{'numero_pedido': '12345678901', 'cpf': '[CPF]'}"
+    },
+    {
+      "descricao": "liberar vale só para a palavra do valor: o CPF que vem depois some",
+      "entrada": "numero_pedido: 12345678901 cliente 123.456.789-09",
+      "liberar_campos": ["numero_pedido"],
+      "esperado": "numero_pedido: 12345678901 cliente [CPF]"
+    },
+    {
+      "descricao": "liberar vence sobre o campo padrão",
+      "entrada": "nome: relatorio.csv",
+      "liberar_campos": ["nome"],
+      "esperado": "nome: relatorio.csv"
+    },
+    {
+      "descricao": "liberar vence também sobre um campo extra da mesma chamada",
+      "entrada": "cartao: 1234",
+      "ocultar_campos_extra": ["cartao"],
+      "liberar_campos": ["cartao"],
+      "esperado": "cartao: 1234"
+    },
+    {
+      "descricao": "RF06: campo extra marcado pelo programador",
+      "entrada": "cartao: 4111 1111 1111 1111",
+      "ocultar_campos_extra": ["cartao"],
+      "esperado": "cartao: [OCULTO]"
+    },
+    {
+      "descricao": "nomes das listas não diferenciam maiúsculas",
+      "entrada": "Numero_Pedido: 12345678901",
+      "liberar_campos": ["NUMERO_PEDIDO"],
+      "esperado": "Numero_Pedido: 12345678901"
+    },
+    {
+      "descricao": "campo liberado não protege outros números da frase",
+      "entrada": "numero_pedido: 12345678901; telefone (45) 99999-0000",
+      "liberar_campos": ["numero_pedido"],
+      "esperado": "numero_pedido: 12345678901; telefone [TELEFONE]"
+    }
+  ]
+}

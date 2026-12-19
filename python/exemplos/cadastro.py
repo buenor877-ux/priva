@@ -3,7 +3,8 @@
 Rodar (dentro da pasta python):
     py -m uv run python exemplos/cadastro.py
 
-Depois abra o arquivo cadastro.log: nenhum dado pessoal aparece.
+Depois abra o arquivo cadastro.log: nenhum dado pessoal aparece (nomes viram [OCULTO])
+e o número do pedido continua visível, porque foi liberado.
 Todos os dados são fictícios.
 """
 
@@ -19,6 +20,7 @@ CLIENTES = [
         "nome": "Maria Teste",
         "cpf": "123.456.789-09",
         "email": "maria@exemplo.com",
+        "numero_pedido": "12345678901",
         "telefone": "(45) 99999-0000",
     },
     {
@@ -36,6 +38,7 @@ def cadastrar(cliente: dict) -> None:
     documento = cliente.get("cpf") or cliente.get("cnpj")
     log.debug("Recebido do formulário: %s", cliente)
     log.info("Cadastrando documento %s, e-mail %s", documento, cliente["email"])
+    log.info("numero_pedido: %s", cliente.get("numero_pedido", "sem pedido"))
 
 
 def main(caminho_do_log: str = "cadastro.log") -> None:
@@ -47,7 +50,8 @@ def main(caminho_do_log: str = "cadastro.log") -> None:
         format="%(asctime)s %(levelname)s %(message)s",
         force=True,
     )
-    proteger()
+    # o número do pedido não é dado pessoal: liberado (RF07)
+    proteger(liberar_campos=("numero_pedido",))
 
     for cliente in CLIENTES:
         try:

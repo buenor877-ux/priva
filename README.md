@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Já oculta CPF, CNPJ, e-mail e telefone no `logging` do Python (marco 4). Não use em um sistema real.
+> **Em construção.** Já oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python (marco 5). Não use em um sistema real.
 
 ## Como usar
 ```python
@@ -18,6 +18,12 @@ proteger()  # depois de configurar o log
 
 logging.error("CPF %s não encontrado", "123.456.789-09")
 # grava: CPF [CPF] não encontrado
+```
+
+Campos marcados (`nome`, `diagnostico`, `conta`...) viram `[OCULTO]`. Para liberar um campo ou marcar outro:
+
+```python
+proteger(liberar_campos=("numero_pedido",), ocultar_campos=("cartao",))
 ```
 
 Exemplo completo, com um erro de verdade: [`python/exemplos/cadastro.py`](python/exemplos/cadastro.py).
@@ -32,7 +38,7 @@ Depois: Erro no cadastro do CPF [CPF:a3f9]
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
-- Não encontra sozinho informação em texto livre, como um diagnóstico.
+- Não encontra sozinho informação em texto livre, como um nome no meio da frase. Campos como `nome: ...` são ocultados pelo nome do campo.
 - Usa somente dados fictícios neste repositório.
 
 ## Documentos

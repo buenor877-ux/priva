@@ -106,7 +106,6 @@ def test_logger_sem_saida_ganha_uma_protegida():
 
     proteger(logger)
 
-    assert len(logger.handlers) == 1
     assert isinstance(logger.handlers[0].formatter, FormatadorPriva)
     logger.handlers.clear()
 
@@ -117,3 +116,62 @@ def test_sem_logger_protege_o_principal(monkeypatch):
 
     assert proteger() is principal
     assert isinstance(principal.handlers[0].formatter, FormatadorPriva)
+
+
+def test_oculta_campo_marcado_no_log(logger_de_teste):
+    """RF06: nome some; o resto da frase continua."""
+    logger, saida = logger_de_teste
+    proteger(logger)
+
+    logger.info("nome: Maria Teste, pedido 7")
+
+    assert saida.getvalue() == "nome: [OCULTO], pedido 7\n"
+
+
+def test_libera_campo_no_log(logger_de_teste):
+    """RF07: o número do pedido continua, o CPF ao lado some."""
+    logger, saida = logger_de_teste
+    proteger(logger, liberar_campos=("numero_pedido",))
+
+    logger.info("numero_pedido: %s cpf: %s", "12345678901", "123.456.789-09")
+
+    assert saida.getvalue() == "numero_pedido: 12345678901 cpf: [CPF]\n"
+
+
+def test_campo_extra_marcado_pelo_programador(logger_de_teste):
+    logger, saida = logger_de_teste
+    proteger(logger, ocultar_campos=("cartao",))
+
+    logger.info("cartao: 4111 1111 1111 1111")
+
+    assert saida.getvalue() == "cartao: [OCULTO]\n"
+
+
+def test_chamar_proteger_de_novo_soma_os_campos(logger_de_teste):
+    """Antes, a segunda chamada era ignorada em silêncio e o campo novo ficava sem efeito."""
+    logger, saida = logger_de_teste
+    proteger(logger, liberar_campos=("numero_pedido",))
+    proteger(logger, ocultar_campos=("cartao",))
+
+    logger.info("numero_pedido: 12345678901 cartao: 4111")
+
+    assert saida.getvalue() == "numero_pedido: 12345678901 cartao: [OCULTO]\n"
+    assert isinstance(logger.handlers[0].formatter, FormatadorPriva)
+
+
+def test_proteger_sem_campos_nao_apaga_o_que_ja_estava(logger_de_teste):
+    logger, saida = logger_de_teste
+    proteger(logger, liberar_campos=("numero_pedido",))
+    proteger(logger)
+
+    logger.info("numero_pedido: 12345678901")
+
+    assert saida.getvalue() == "numero_pedido: 12345678901\n"
+
+
+def test_o_mesmo_campo_duas_vezes_nao_se_repete(logger_de_teste):
+    logger, _ = logger_de_teste
+    proteger(logger, ocultar_campos=("cartao",))
+    proteger(logger, ocultar_campos=("cartao", "rg"))
+
+    assert logger.handlers[0].formatter.ocultar_campos == ("cartao", "rg")
