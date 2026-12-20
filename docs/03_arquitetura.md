@@ -47,6 +47,7 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0004. Ordem da procura e regras do CNPJ e do telefone](decisoes/0004-ordem-da-procura.md)
 - [0005. Campos marcados e liberados](decisoes/0005-campos-marcados-e-liberados.md)
 - [0006. Como o código estável é calculado](decisoes/0006-calculo-do-codigo.md)
+- [0007. Regra de contexto e lista de campos](decisoes/0007-contexto-e-lista-de-campos.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

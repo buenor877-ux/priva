@@ -26,6 +26,9 @@ PROCURA_CNPJ = re.compile(
 
 FORMATO_SEM_PONTUACAO = re.compile(CATORZE_COM_LETRAS)
 
+# A palavra "cnpj" logo antes do valor: "CNPJ 12ABC...", "cnpj: ...", "'cnpj': '...'".
+CONTEXTO_CNPJ = re.compile(r"(?<![A-Za-z])cnpj[\"']?[ \t]*[:=]?[ \t]*[\"']?$", re.IGNORECASE)
+
 # Os pesos vão de 2 a 9 da direita para a esquerda e recomeçam.
 PESOS_PRIMEIRO_DIGITO = (5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
 PESOS_SEGUNDO_DIGITO = (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
@@ -80,7 +83,12 @@ def ocultar_cnpj(texto: str, chave: str | None = None) -> str:
         if trecho.isdigit():
             return rotulo("NUMERO", trecho, chave)
 
-        # Com letras e o dígito errado, é mais provável ser um código qualquer.
+        # Com letras e o dígito errado, só oculta se o texto diz que é um CNPJ (ADR 0007).
+        inicio = encontrado.start()
+        if CONTEXTO_CNPJ.search(encontrado.string, max(0, inicio - 20), inicio):
+            return rotulo("CNPJ", trecho, chave)
+
+        # Sem a palavra, é mais provável ser um código qualquer.
         return trecho
 
     return PROCURA_CNPJ.sub(trocar, texto)
