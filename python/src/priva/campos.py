@@ -20,6 +20,25 @@ CAMPOS_OCULTOS_PADRAO = (
     "agência",
     "conta",
     "chave_pix",
+    # outros dados pessoais
+    "nome_mae",
+    "nome_pai",
+    "rg",
+    "data_nascimento",
+    "endereco",
+    "endereço",
+    "cartao",
+    "cartão",
+    # nomes em inglês
+    "name",
+    "full_name",
+    "first_name",
+    "last_name",
+    "surname",
+    "address",
+    "birth_date",
+    "diagnosis",
+    "card_number",
 )
 
 # Marcadores que guardam o lugar de um valor liberado enquanto o núcleo procura dados.

@@ -15,6 +15,14 @@ CELULAR_SEM_DDD = r"9\d{4}-\d{4}"
 
 PROCURA_TELEFONE = re.compile(rf"(?<![\d+])(?:{PAIS}{DDD}{NUMERO}|{CELULAR_SEM_DDD})(?!\d)")
 
+# Fixo sem DDD parece qualquer número: só é ocultado logo depois de uma destas palavras (ADR 0007).
+PROCURA_FIXO_COM_CONTEXTO = re.compile(
+    r"(?P<antes>(?<![A-Za-z])(?:telefone|tel|fone|celular|phone)"
+    r"[\"']?\.?[ \t]*[:=]?[ \t]*[\"']?)"
+    r"(?P<fixo>[2-5]\d{3}-?\d{4})(?![\d-])",
+    re.IGNORECASE,
+)
+
 
 def so_numeros_sem_pais(telefone: str) -> str:
     """ "(45) 99999-0000" e "+55 45 99999-0000" viram "45999990000"."""
@@ -27,6 +35,12 @@ def so_numeros_sem_pais(telefone: str) -> str:
 
 def ocultar_telefone(texto: str, chave: str | None = None) -> str:
     """Troca cada telefone do texto por [TELEFONE]."""
-    return PROCURA_TELEFONE.sub(
+    texto = PROCURA_TELEFONE.sub(
         lambda achado: rotulo("TELEFONE", so_numeros_sem_pais(achado[0]), chave), texto
+    )
+    return PROCURA_FIXO_COM_CONTEXTO.sub(
+        lambda achado: (
+            achado["antes"] + rotulo("TELEFONE", so_numeros_sem_pais(achado["fixo"]), chave)
+        ),
+        texto,
     )

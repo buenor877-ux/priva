@@ -1,0 +1,40 @@
+Servidor iniciado na porta 8080
+Conexão com o banco estabelecida em 12 ms
+GET /produtos 200 15ms
+POST /pedidos 201 48ms
+Usuário autenticado, sessão 8f3a9c
+Tempo esgotado ao chamar o serviço de frete
+Pedido 1042 enviado
+Estoque atualizado: 37 unidades
+Arquivo relatorio.csv gerado
+Backup concluído em 3.2 s
+Versão 2.14.7 carregada
+Fila com 128 mensagens pendentes
+Cache limpo às 03:00:00
+Erro 500 ao processar o lote 77
+Memória usada: 512 MB
+Nova tentativa 2 de 5
+Endereço IP bloqueado: 203.0.113.10
+Cupom DESCONTO10 aplicado
+Total do pedido: R$ 1.299,90
+Exportação terminada em 2026-12-20
+Token renovado com sucesso
+Job limpeza_diaria executado
+Webhook recebido do gateway de pagamento
+Protocolo 20261220001 aberto
+Transação 987654321012 confirmada
+Rastreio BR123456789BR atualizado
+Timestamp 1797782400 registrado
+nome: relatorio.csv
+name: worker-1
+conta: 5
+address: 0x7ffe1c
+status: ok
+filename=app.log
+logger name: cadastro
+Hash do commit 669ffe3 implantado
+Latência p95: 230 ms
+Lote 11111111101 processado
+Código de barras 7891234567895 lido
+Conta criada com sucesso
+Nome do arquivo inválido

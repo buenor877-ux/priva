@@ -59,13 +59,13 @@ As semanas são estimativas.
 **Pronto quando:** o mesmo CPF gera o mesmo código, e outra chave gera outro.
 
 ## Marco 7. Publicar a versão Python
-- [ ] README com o problema, a instalação e **os limites**
-- [ ] Medir a lentidão (RNF03)
+- [x] README com o problema, a instalação e **os limites**
+- [x] Medir a lentidão (RNF03)
 - [ ] Conferir se o nome `priva` continua livre no PyPI e publicar
 
-- [ ] Aumentar a lista de campos padrão (nomes em inglês e mais dados pessoais) e **mostrar a lista no README**
-- [ ] Regra de contexto: ocultar o valor logo depois de `cnpj` e `telefone`, mesmo com dígito errado (ADR 0004)
-- [ ] Medir quantos valores não pessoais são ocultados pelos campos padrão (`nome`, `conta`)
+- [x] Aumentar a lista de campos padrão (nomes em inglês e mais dados pessoais) e **mostrar a lista no README**
+- [x] Regra de contexto: ocultar o valor logo depois de `cnpj` e `telefone`, mesmo com dígito errado (ADR 0004)
+- [x] Medir quantos valores não pessoais são ocultados pelos campos padrão (`nome`, `conta`)
 
 **Pronto quando:** em um computador limpo, instalar e proteger o primeiro log leva até 5 minutos (RNF02).
 
@@ -88,13 +88,15 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 
 | Achado em | Problema | Onde entra |
 |---|---|---|
-| Marco 3 (ADR 0004) | CNPJ com letras, errado e sem pontuação, aparece no log | Marco 7: regra de contexto |
-| Marco 3 (ADR 0004) | Telefone fixo sem DDD (`3333-0000`) não é ocultado | Marco 7: regra de contexto |
+| Marco 3 (ADR 0004) | CNPJ com letras, errado e sem pontuação, aparece no log | **Resolvido no Marco 7** (só com a palavra antes) |
+| Marco 3 (ADR 0004) | Telefone fixo sem DDD (`3333-0000`) não é ocultado | **Resolvido no Marco 7** (só com a palavra antes) |
 | Marco 3 (ADR 0004) | Lista de alarmes falsos cresce | Sempre: cada caso novo entra em `casos/geral.json` |
-| Marco 5 (ADR 0005) | `nome` e `conta` ocultam valores que não são pessoais | Marco 7: medir; saída hoje é liberar o campo |
-| Marco 5 (ADR 0005) | Lista de campos só em português; quem não a conhece pode achar que tudo está coberto | Marco 7: ampliar e mostrar no README |
-| Marco 5 (ADR 0005) | Nome em texto livre não é achado; `nome: Silva, Maria` deixa `Maria` à mostra | Fica como limite no README (Marco 7) |
+| Marco 5 (ADR 0005) | `nome` e `conta` ocultam valores que não são pessoais | **Medido no Marco 7**: 7 de 40 linhas na amostra; a saída é liberar o campo |
+| Marco 5 (ADR 0005) | Lista de campos só em português; quem não a conhece pode achar que tudo está coberto | **Resolvido no Marco 7** |
+| Marco 5 (ADR 0005) | Nome em texto livre não é achado; `nome: Silva, Maria` deixa `Maria` à mostra | **Registrado como limite no README** |
 | Marco 5 | `proteger()` chamado duas vezes ignorava a segunda chamada | **Resolvido no Marco 5** |
 | Marco 5 | Regras de aspas, vírgula e campo liberado ainda não existem em C# | Marco 8 |
-| Marco 6 (ADR 0006) | Telefone sem DDD ou só com números ganha código diferente do formatado | Fica como limite no README (Marco 7) |
-| Marco 6 (ADR 0006) | Sem `PRIVA_CHAVE` ou com chave curta o log sai sem código | Marco 7: explicar a chave no README |
+| Marco 6 (ADR 0006) | Telefone sem DDD ou só com números ganha código diferente do formatado | **Registrado como limite no README** |
+| Marco 6 (ADR 0006) | Sem `PRIVA_CHAVE` ou com chave curta o log sai sem código | **Explicado no README (Marco 7)** |
+| Marco 7 | Campo com outra estrutura (`endereco: {...}`) só é ocultado até a primeira vírgula | Limite no README; rever antes da versão 1.0 |
+| Marco 7 (ADR 0007) | `name` e `address` ocultam muito em logs que não falam de pessoas | Rever com o uso real; a saída é liberar o campo |

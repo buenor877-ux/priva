@@ -3,8 +3,21 @@ name = "priva"
 version = "0.1.0"
 description = "Oculta dados pessoais brasileiros antes que sejam gravados nos logs"
 requires-python = ">=3.12"
+readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["lgpd", "cpf", "cnpj", "logging", "privacidade"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Logging",
+]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/buenor877-ux/priva"
 
 [dependency-groups]
 dev = [

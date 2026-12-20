@@ -1,0 +1,23 @@
+{
+  "sobre": "Regra de contexto (ADR 0007): a palavra antes do valor decide. Usado por Python e C#. Todos os dados são fictícios.",
+  "ocultar": [
+    {"descricao": "CNPJ com letras e dígito errado, com a palavra antes", "entrada": "CNPJ 12ABC34501DE99 recusado", "esperado": "CNPJ [CNPJ] recusado"},
+    {"descricao": "cnpj com dois pontos", "entrada": "cnpj: 12ABC34501DE99", "esperado": "cnpj: [CNPJ]"},
+    {"descricao": "cnpj em dicionário", "entrada": "{'cnpj': '12ABC34501DE99'}", "esperado": "{'cnpj': '[CNPJ]'}"},
+    {"descricao": "nome de campo composto", "entrada": "cliente_cnpj=12ABC34501DE99", "esperado": "cliente_cnpj=[CNPJ]"},
+    {"descricao": "fixo sem DDD depois de telefone", "entrada": "telefone 3333-0000", "esperado": "telefone [TELEFONE]"},
+    {"descricao": "tel abreviado com ponto", "entrada": "Tel.: 3333-0000", "esperado": "Tel.: [TELEFONE]"},
+    {"descricao": "fone sem traço", "entrada": "fone=33330000", "esperado": "fone=[TELEFONE]"},
+    {"descricao": "fixo em dicionário", "entrada": "{'telefone': '3333-0000'}", "esperado": "{'telefone': '[TELEFONE]'}"},
+    {"descricao": "campo novo em inglês", "entrada": "name: John Test, id: 7", "esperado": "name: [OCULTO], id: 7"},
+    {"descricao": "rg e endereço", "entrada": "rg=12345; endereco: Rua Exemplo 10", "esperado": "rg=[OCULTO]; endereco: [OCULTO]"}
+  ],
+  "alarme_falso": [
+    {"descricao": "token com cara de CNPJ sem a palavra", "entrada": "token 12ABC34501DE99"},
+    {"descricao": "palavra que só contém cnpj", "entrada": "xcnpj 12ABC34501DE99"},
+    {"descricao": "número de 8 dígitos sem a palavra", "entrada": "protocolo 3333-0000"},
+    {"descricao": "hotel não é tel", "entrada": "hotel 3333-0000"},
+    {"descricao": "data depois de contato", "entrada": "contato 2026-12-20"},
+    {"descricao": "hostname não é name", "entrada": "hostname: servidor-01"}
+  ]
+}

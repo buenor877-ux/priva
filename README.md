@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Já oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python, com código estável opcional (marco 6). Não use em um sistema real.
+> **Em construção.** Já oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python, com código estável opcional (marco 7). Não use em um sistema real.
 
 ## Como usar
 ```python
@@ -40,8 +40,11 @@ Sem a variável de ambiente `PRIVA_CHAVE` (32 caracteres ou mais), sai só `[CPF
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
-- Não encontra sozinho informação em texto livre, como um nome no meio da frase. Campos como `nome: ...` são ocultados pelo nome do campo.
+- Não encontra sozinho informação em texto livre, como um nome no meio da frase.
+- Oculta a mais de propósito em alguns casos.
 - Usa somente dados fictícios neste repositório.
+
+A lista completa de limites, os campos ocultados e a instalação estão no [README do pacote](python/README.md).
 
 ## Documentos
 - [Visão](docs/01_visao.md)
