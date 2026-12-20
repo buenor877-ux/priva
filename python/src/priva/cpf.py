@@ -2,6 +2,8 @@
 
 import re
 
+from priva.codigo import rotulo
+
 # CPF escrito com pontos e traço: 123.456.789-09
 CPF_COM_PONTOS = r"\d{3}\.\d{3}\.\d{3}-\d{2}"
 # 11 números seguidos: 12345678909
@@ -52,20 +54,20 @@ def cpf_valido(numeros: str) -> bool:
 
 
 # Oculta todos os CPFs encontrados no texto, trocando por [CPF] ou [NUMERO].
-def ocultar_cpf(texto: str) -> str:
+def ocultar_cpf(texto: str, chave: str | None = None) -> str:
     """Troca cada CPF do texto por [CPF], ou por [NUMERO] quando o dígito não bate."""
 
     def trocar(encontrado: re.Match[str]) -> str:
         trecho = encontrado.group(0)
 
         # Com pontos e traço é sempre [CPF], mesmo com o dígito errado (ADR 0002).
+        numeros = trecho.replace(".", "").replace("-", "").replace(" ", "")
         if "." in trecho:
-            return "[CPF]"
+            return rotulo("CPF", numeros, chave)
 
-        numeros = trecho.replace(" ", "")
         if cpf_valido(numeros):  # checa se o dígito verificador bate, mesmo sem pontos e traço.
-            return "[CPF]"
-        return "[NUMERO]"
+            return rotulo("CPF", numeros, chave)
+        return rotulo("NUMERO", numeros, chave)
 
     # Substitui cada ocorrência de CPF pelo resultado da função trocar.
     return PROCURA_CPF.sub(trocar, texto)

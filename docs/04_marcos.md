@@ -53,8 +53,8 @@ As semanas são estimativas.
 **Pronto quando:** `nome: Maria Teste` some e o número de pedido liberado continua.
 
 ## Marco 6. Código estável com chave
-- [ ] `PRIVA_CHAVE` e código `[CPF:a3f9]` (RF08, RNF05)
-- [ ] Recusar chave curta
+- [x] `PRIVA_CHAVE` e código `[CPF:48a522a8]` (RF08, RNF05)
+- [x] Recusar chave curta
 
 **Pronto quando:** o mesmo CPF gera o mesmo código, e outra chave gera outro.
 
@@ -96,3 +96,5 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 5 (ADR 0005) | Nome em texto livre não é achado; `nome: Silva, Maria` deixa `Maria` à mostra | Fica como limite no README (Marco 7) |
 | Marco 5 | `proteger()` chamado duas vezes ignorava a segunda chamada | **Resolvido no Marco 5** |
 | Marco 5 | Regras de aspas, vírgula e campo liberado ainda não existem em C# | Marco 8 |
+| Marco 6 (ADR 0006) | Telefone sem DDD ou só com números ganha código diferente do formatado | Fica como limite no README (Marco 7) |
+| Marco 6 (ADR 0006) | Sem `PRIVA_CHAVE` ou com chave curta o log sai sem código | Marco 7: explicar a chave no README |

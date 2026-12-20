@@ -10,6 +10,7 @@ Uso:
 
 import logging
 
+from priva.codigo import avisar_se_chave_curta
 from priva.nucleo import ocultar
 
 # Gravado no lugar da mensagem quando algo dá errado ao ocultar (RF10).
@@ -64,6 +65,8 @@ def proteger(
     Pode ser chamada de novo: as saídas já protegidas recebem os campos novos, somados aos
     que já tinham (ADR 0005). Uma chamada sem campos nunca apaga o que já foi configurado.
     """
+    avisar_se_chave_curta()
+
     if logger is None:
         logger = logging.getLogger()
 
