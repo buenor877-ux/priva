@@ -2,6 +2,8 @@
 
 import re
 
+from priva.codigo import rotulo
+
 # Os 12 primeiros caracteres podem ser números ou letras maiúsculas.
 # Os 2 últimos (dígitos verificadores) são sempre números.
 CARACTERE = r"[0-9A-Z]"
@@ -63,22 +65,20 @@ def cnpj_valido(caracteres: str) -> bool:
     return caracteres.endswith(f"{primeiro_digito}{segundo_digito}")
 
 
-def ocultar_cnpj(texto: str) -> str:
+def ocultar_cnpj(texto: str, chave: str | None = None) -> str:
     """Troca cada CNPJ do texto por [CNPJ] (ADR 0004)."""
 
     def trocar(encontrado: re.Match[str]) -> str:
         trecho = encontrado.group(0)
 
         # Com pontuação é sempre [CNPJ], mesmo com o dígito errado, como no CPF.
-        if "." in trecho:
-            return "[CNPJ]"
-
-        if cnpj_valido(trecho):
-            return "[CNPJ]"
+        caracteres = trecho.replace(".", "").replace("/", "").replace("-", "")
+        if "." in trecho or cnpj_valido(trecho):
+            return rotulo("CNPJ", caracteres, chave)
 
         # 14 números com o dígito errado: segue a regra dos números (ADR 0002).
         if trecho.isdigit():
-            return "[NUMERO]"
+            return rotulo("NUMERO", trecho, chave)
 
         # Com letras e o dígito errado, é mais provável ser um código qualquer.
         return trecho

@@ -46,7 +46,7 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0003. Chave em variável de ambiente](decisoes/0003-chave-em-variavel-de-ambiente.md)
 - [0004. Ordem da procura e regras do CNPJ e do telefone](decisoes/0004-ordem-da-procura.md)
 - [0005. Campos marcados e liberados](decisoes/0005-campos-marcados-e-liberados.md)
+- [0006. Como o código estável é calculado](decisoes/0006-calculo-do-codigo.md)
 
 ## A decidir durante a construção
-- Tamanho do código estável: curto demais faz dois CPFs terem o mesmo código.
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

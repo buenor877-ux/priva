@@ -13,7 +13,7 @@ Aprovados em 12/12/2026. Todos os exemplos usam dados fictícios.
 | RF05 | oculta telefone | `(45) 99999-0000` | `[TELEFONE]` |
 | RF06 | oculta campo marcado (nome, diagnóstico, dado bancário) | `nome: Maria Teste` | `nome: [OCULTO]` |
 | RF07 | deixa o programador liberar um campo | `numero_pedido: 12345678901` | igual à entrada |
-| RF08 | com chave secreta, gera o mesmo código para o mesmo dado | CPF | `[CPF:a3f9]` |
+| RF08 | com chave secreta, gera o mesmo código para o mesmo dado | CPF | `[CPF:48a522a8]` (ADR 0006) |
 | RF09 | oculta também nas mensagens de erro (exceções) | erro com CPF | erro com `[CPF]` |
 | RF10 | se falhar por dentro, nunca grava o texto original | qualquer | `[FALHA AO OCULTAR]` |
 

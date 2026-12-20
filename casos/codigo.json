@@ -1,0 +1,18 @@
+{
+  "sobre": "Código estável (RF08). Python e C# têm que dar a mesma saída com esta chave. A chave é fictícia e só serve para os testes. Cálculo: HMAC-SHA256 de 'TIPO:dado' com a chave em UTF-8, primeiros 8 caracteres em hexadecimal minúsculo (ADR 0006).",
+  "chave_de_teste": "chave-ficticia-so-para-testes-0001",
+  "com_chave": [
+    {"descricao": "CPF com pontos", "entrada": "CPF 123.456.789-09", "esperado": "CPF [CPF:48a522a8]"},
+    {"descricao": "o mesmo CPF sem pontos dá o mesmo código", "entrada": "CPF 12345678909", "esperado": "CPF [CPF:48a522a8]"},
+    {"descricao": "o mesmo CPF com espaços dá o mesmo código", "entrada": "CPF 123 456 789 09", "esperado": "CPF [CPF:48a522a8]"},
+    {"descricao": "CNPJ com pontuação", "entrada": "12.ABC.345/01DE-35", "esperado": "[CNPJ:ab937ed2]"},
+    {"descricao": "o mesmo CNPJ sem pontuação", "entrada": "12ABC34501DE35", "esperado": "[CNPJ:ab937ed2]"},
+    {"descricao": "e-mail", "entrada": "maria@exemplo.com", "esperado": "[EMAIL:c110de8b]"},
+    {"descricao": "e-mail em maiúsculas dá o mesmo código", "entrada": "Maria@Exemplo.COM", "esperado": "[EMAIL:c110de8b]"},
+    {"descricao": "telefone", "entrada": "(45) 99999-0000", "esperado": "[TELEFONE:d665e9e5]"},
+    {"descricao": "o mesmo telefone com +55", "entrada": "+55 45 99999-0000", "esperado": "[TELEFONE:d665e9e5]"},
+    {"descricao": "número com cara de CPF e dígito errado", "entrada": "11111111101", "esperado": "[NUMERO:b821ab18]"},
+    {"descricao": "campo marcado não ganha código", "entrada": "nome: Maria Teste", "esperado": "nome: [OCULTO]"},
+    {"descricao": "a chave nunca aparece no log", "entrada": "PRIVA_CHAVE=chave-ficticia-so-para-testes-0001", "esperado": "PRIVA_CHAVE=[CHAVE]"}
+  ]
+}

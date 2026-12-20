@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Já oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python (marco 5). Não use em um sistema real.
+> **Em construção.** Já oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python, com código estável opcional (marco 6). Não use em um sistema real.
 
 ## Como usar
 ```python
@@ -33,8 +33,10 @@ Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira 
 
 ```text
 Antes:  Erro no cadastro do CPF 123.456.789-09
-Depois: Erro no cadastro do CPF [CPF:a3f9]
+Depois: Erro no cadastro do CPF [CPF:48a522a8]
 ```
+
+Sem a variável de ambiente `PRIVA_CHAVE` (32 caracteres ou mais), sai só `[CPF]`. Veja o [ADR 0006](docs/decisoes/0006-calculo-do-codigo.md).
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.

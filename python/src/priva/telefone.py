@@ -2,6 +2,8 @@
 
 import re
 
+from priva.codigo import rotulo
+
 # +55 opcional, com ou sem espaço depois
 PAIS = r"(?:\+55\s?)?"
 # DDD entre parênteses, com ou sem espaço depois, ou 2 números e um espaço
@@ -14,6 +16,17 @@ CELULAR_SEM_DDD = r"9\d{4}-\d{4}"
 PROCURA_TELEFONE = re.compile(rf"(?<![\d+])(?:{PAIS}{DDD}{NUMERO}|{CELULAR_SEM_DDD})(?!\d)")
 
 
-def ocultar_telefone(texto: str) -> str:
+def so_numeros_sem_pais(telefone: str) -> str:
+    """ "(45) 99999-0000" e "+55 45 99999-0000" viram "45999990000"."""
+    numeros = "".join(c for c in telefone if c.isdigit())
+    # 12 ou 13 números começando com 55 trazem o código do país (55 também é um DDD)
+    if len(numeros) in (12, 13) and numeros.startswith("55"):
+        return numeros[2:]
+    return numeros
+
+
+def ocultar_telefone(texto: str, chave: str | None = None) -> str:
     """Troca cada telefone do texto por [TELEFONE]."""
-    return PROCURA_TELEFONE.sub("[TELEFONE]", texto)
+    return PROCURA_TELEFONE.sub(
+        lambda achado: rotulo("TELEFONE", so_numeros_sem_pais(achado[0]), chave), texto
+    )
