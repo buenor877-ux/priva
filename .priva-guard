@@ -1,0 +1,13 @@
+# Arquivos do próprio Priva que têm CPF, CNPJ, e-mail e telefone DE MENTIRA de propósito:
+# exemplos, casos de teste e documentos. O resto do projeto continua sendo conferido.
+casos/
+docs/
+README.md
+python/README.md
+python/tests/
+python/exemplos/
+python/medicao/
+python/src/priva/
+csharp/tests/
+csharp/exemplos/
+csharp/src/Priva/

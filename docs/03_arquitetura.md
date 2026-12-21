@@ -15,7 +15,7 @@ seu programa → log monta a frase → priva-log → priva (núcleo) → arquivo
 | `Priva.Serilog` | liga o núcleo em C# ao Serilog (depois do Python) | idem |
 | arquivo de casos de teste | entradas e saídas esperadas, usadas por Python e C# | |
 
-`priva-guard` (conferir o código e os arquivos de teste) vem depois do `priva-log`.
+`priva-guard` (`priva/guard.py`) confere o código e os arquivos de teste. Usa as mesmas regras do núcleo, mas age nos arquivos e não no log (ADR 0010).
 
 ## Tecnologias
 
@@ -50,6 +50,7 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0007. Regra de contexto e lista de campos](decisoes/0007-contexto-e-lista-de-campos.md)
 - [0008. Não completar a redação da Microsoft](decisoes/0008-redacao-da-microsoft.md)
 - [0009. Python e C# dão a mesma saída, com uma diferença conhecida](decisoes/0009-diferencas-entre-python-e-csharp.md)
+- [0010. priva-guard: procurar dado pessoal nos arquivos](decisoes/0010-priva-guard.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.
