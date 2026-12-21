@@ -30,12 +30,10 @@ CAMPOS_OCULTOS_PADRAO = (
     "cartao",
     "cartão",
     # nomes em inglês
-    "name",
     "full_name",
     "first_name",
     "last_name",
     "surname",
-    "address",
     "birth_date",
     "diagnosis",
     "card_number",

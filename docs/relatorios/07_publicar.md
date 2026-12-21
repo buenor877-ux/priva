@@ -20,7 +20,7 @@ Windows 11, Python 3.14.7.
 | com CPF e e-mail | cerca de 38 µs |
 | 2 mil caracteres | cerca de 700 µs |
 
-Linhas sem dado pessoal alteradas na amostra: **7 de 40 (18%)**: 5 por nome de campo e 2 por serem 11 números seguidos. A amostra foi escrita para este projeto, com casos difíceis de propósito. Ela **não** diz qual será a taxa em um sistema real.
+Linhas sem dado pessoal alteradas na amostra: **4 de 40 (10%)**: 2 por nome de campo e 2 por serem 11 números seguidos. Eram 7 antes de tirar `name` e `address` da lista padrão. A amostra foi escrita para este projeto, com casos difíceis de propósito. Ela **não** diz qual será a taxa em um sistema real.
 
 ## Instalação (RNF02)
 Pacote montado e instalado em um ambiente virtual novo, com o primeiro log protegido, em cerca de 8 segundos. Não foi testado em um computador limpo de verdade, sem Python.
