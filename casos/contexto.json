@@ -9,7 +9,7 @@
     {"descricao": "tel abreviado com ponto", "entrada": "Tel.: 3333-0000", "esperado": "Tel.: [TELEFONE]"},
     {"descricao": "fone sem traço", "entrada": "fone=33330000", "esperado": "fone=[TELEFONE]"},
     {"descricao": "fixo em dicionário", "entrada": "{'telefone': '3333-0000'}", "esperado": "{'telefone': '[TELEFONE]'}"},
-    {"descricao": "campo novo em inglês", "entrada": "name: John Test, id: 7", "esperado": "name: [OCULTO], id: 7"},
+    {"descricao": "campo em inglês", "entrada": "full_name: John Test, id: 7", "esperado": "full_name: [OCULTO], id: 7"},
     {"descricao": "rg e endereço", "entrada": "rg=12345; endereco: Rua Exemplo 10", "esperado": "rg=[OCULTO]; endereco: [OCULTO]"}
   ],
   "alarme_falso": [
@@ -18,6 +18,7 @@
     {"descricao": "número de 8 dígitos sem a palavra", "entrada": "protocolo 3333-0000"},
     {"descricao": "hotel não é tel", "entrada": "hotel 3333-0000"},
     {"descricao": "data depois de contato", "entrada": "contato 2026-12-20"},
-    {"descricao": "hostname não é name", "entrada": "hostname: servidor-01"}
+    {"descricao": "name sozinho não é marcado", "entrada": "logger name: cadastro"},
+    {"descricao": "address sozinho não é marcado", "entrada": "address: 0x7ffe1c"}
   ]
 }

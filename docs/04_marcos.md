@@ -91,7 +91,7 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 3 (ADR 0004) | CNPJ com letras, errado e sem pontuação, aparece no log | **Resolvido no Marco 7** (só com a palavra antes) |
 | Marco 3 (ADR 0004) | Telefone fixo sem DDD (`3333-0000`) não é ocultado | **Resolvido no Marco 7** (só com a palavra antes) |
 | Marco 3 (ADR 0004) | Lista de alarmes falsos cresce | Sempre: cada caso novo entra em `casos/geral.json` |
-| Marco 5 (ADR 0005) | `nome` e `conta` ocultam valores que não são pessoais | **Medido no Marco 7**: 7 de 40 linhas na amostra; a saída é liberar o campo |
+| Marco 5 (ADR 0005) | `nome` e `conta` ocultam valores que não são pessoais | **Medido no Marco 7**: 4 de 40 linhas na amostra; a saída é liberar o campo |
 | Marco 5 (ADR 0005) | Lista de campos só em português; quem não a conhece pode achar que tudo está coberto | **Resolvido no Marco 7** |
 | Marco 5 (ADR 0005) | Nome em texto livre não é achado; `nome: Silva, Maria` deixa `Maria` à mostra | **Registrado como limite no README** |
 | Marco 5 | `proteger()` chamado duas vezes ignorava a segunda chamada | **Resolvido no Marco 5** |
@@ -99,4 +99,4 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 6 (ADR 0006) | Telefone sem DDD ou só com números ganha código diferente do formatado | **Registrado como limite no README** |
 | Marco 6 (ADR 0006) | Sem `PRIVA_CHAVE` ou com chave curta o log sai sem código | **Explicado no README (Marco 7)** |
 | Marco 7 | Campo com outra estrutura (`endereco: {...}`) só é ocultado até a primeira vírgula | Limite no README; rever antes da versão 1.0 |
-| Marco 7 (ADR 0007) | `name` e `address` ocultam muito em logs que não falam de pessoas | Rever com o uso real; a saída é liberar o campo |
+| Marco 7 (ADR 0007) | `name` e `address` ocultavam muito em logs que não falam de pessoas | **Resolvido:** saíram da lista padrão |

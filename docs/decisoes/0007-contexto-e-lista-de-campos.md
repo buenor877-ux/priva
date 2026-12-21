@@ -12,11 +12,10 @@ Dois dados não podem ser reconhecidos só pelo formato: CNPJ com letras, dígit
 
 `contato` ficou de fora: costuma vir antes de datas e outros números.
 
-**A lista de campos cresceu:** mãe e pai, RG, nascimento, endereço, cartão e os nomes em inglês. A lista completa está no [README do pacote](../../python/README.md).
+**A lista de campos cresceu:** mãe e pai, RG, nascimento, endereço, cartão e nomes em inglês. `name` e `address` ficaram de fora: são comuns em logs que não falam de pessoas (`logger name: x`), e quem precisar os marca com `ocultar_campos`. A lista completa está no [README do pacote](../../python/README.md).
 
 `cliente` ficou de fora: aparece muito em frases como `cliente: tempo esgotado`, que seriam apagadas.
 
 ## Consequências
-- `name` e `address` são comuns em logs que não falam de pessoas (`logger name: x`). A saída é liberar o campo.
-- Na amostra de `python/medicao`, 7 de 40 linhas sem dado pessoal são alteradas; 3 delas pelos campos em inglês.
+- Na amostra de `python/medicao`, 4 de 40 linhas sem dado pessoal são alteradas.
 - Python e C# usam o mesmo `casos/contexto.json`.

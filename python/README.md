@@ -36,16 +36,18 @@ O valor vira `[OCULTO]` quando vem depois de um destes nomes e de `:` ou `=`:
 
 | Grupo | Campos |
 |---|---|
-| Nome | `nome`, `nome_completo`, `sobrenome`, `nome_mae`, `nome_pai`, `name`, `full_name`, `first_name`, `last_name`, `surname` |
+| Nome | `nome`, `nome_completo`, `sobrenome`, `nome_mae`, `nome_pai`, `full_name`, `first_name`, `last_name`, `surname` |
 | Documento e nascimento | `rg`, `data_nascimento`, `birth_date` |
-| Endereço | `endereco`, `endereço`, `address` |
+| Endereço | `endereco`, `endereço` |
 | Saúde | `diagnostico`, `diagnóstico`, `diagnosis` |
 | Banco | `agencia`, `agência`, `conta`, `chave_pix`, `cartao`, `cartão`, `card_number` |
 
-**Só esses.** Um campo com outro nome (por exemplo `cliente`) não é ocultado. Para marcar outro campo ou liberar um destes:
+**Só esses.** Um campo com outro nome (por exemplo `cliente`) não é ocultado. `name` e `address` ficam de fora de propósito, porque são comuns em logs que não falam de pessoas: em um programa em inglês, marque-os com `ocultar_campos=("name", "address")`.
+
+Para marcar outro campo ou liberar um destes:
 
 ```python
-proteger(ocultar_campos=("cliente",), liberar_campos=("name", "numero_pedido"))
+proteger(ocultar_campos=("cliente",), liberar_campos=("conta", "numero_pedido"))
 ```
 
 ## Código estável (opcional)
