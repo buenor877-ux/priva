@@ -28,3 +28,17 @@ jobs:
           uv run --no-sync ruff format --check .
       - name: Testes
         run: uv run --no-sync pytest
+
+  csharp:
+    name: C#
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: csharp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Testes (os mesmos casos do Python, da pasta casos/)
+        run: dotnet test Priva.sln --configuration Release

@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Já oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python, com código estável opcional (marco 7). Não use em um sistema real.
+> **Em construção.** Oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python e no Serilog (C#), com código estável opcional (marco 8). Não use em um sistema real.
 
 ## Como usar
 ```python
@@ -27,6 +27,17 @@ proteger(liberar_campos=("numero_pedido",), ocultar_campos=("cartao",))
 ```
 
 Exemplo completo, com um erro de verdade: [`python/exemplos/cadastro.py`](python/exemplos/cadastro.py).
+
+### C# e Serilog
+```csharp
+using Priva.Serilog;
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.File(PrivaTextFormatter.ComTemplate("{Message:lj}{NewLine}{Exception}"), "sistema.log")
+    .CreateLogger();
+```
+
+Exemplo completo: [`csharp/exemplos/Cadastro`](csharp/exemplos/Cadastro/Program.cs). O C# usa os mesmos arquivos de [`casos/`](casos), e dá a mesma saída que o Python ([ADR 0009](docs/decisoes/0009-diferencas-entre-python-e-csharp.md)).
 
 ## Objetivo
 Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.
@@ -53,10 +64,14 @@ A lista completa de limites, os campos ocultados e a instalação estão no [REA
 - [Marcos](docs/04_marcos.md)
 
 ## Como desenvolver
-Pré-requisitos: Python 3.12 ou mais novo e uv.
+Pré-requisitos: Python 3.12 ou mais novo e uv; .NET 10 para o C#.
 
 ```powershell
 py -m uv run --project python python -m pytest python
+```
+
+```powershell
+dotnet test csharp/Priva.sln
 ```
 
 ## Licença
