@@ -48,6 +48,8 @@ Se algo falhar nos passos 3 ou 4, grava `[FALHA AO OCULTAR]`, nunca o original (
 - [0005. Campos marcados e liberados](decisoes/0005-campos-marcados-e-liberados.md)
 - [0006. Como o código estável é calculado](decisoes/0006-calculo-do-codigo.md)
 - [0007. Regra de contexto e lista de campos](decisoes/0007-contexto-e-lista-de-campos.md)
+- [0008. Não completar a redação da Microsoft](decisoes/0008-redacao-da-microsoft.md)
+- [0009. Python e C# dão a mesma saída, com uma diferença conhecida](decisoes/0009-diferencas-entre-python-e-csharp.md)
 
 ## A decidir durante a construção
 - No .NET: completar `Microsoft.Extensions.Compliance.Redaction` ou só integrar ao Serilog.

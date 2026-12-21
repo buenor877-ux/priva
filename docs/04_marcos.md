@@ -70,10 +70,10 @@ As semanas são estimativas.
 **Pronto quando:** em um computador limpo, instalar e proteger o primeiro log leva até 5 minutos (RNF02).
 
 ## Marco 8. C# e Serilog
-- [ ] Núcleo em C# passando nos mesmos casos de teste
-- [ ] `Priva.Serilog`
-- [ ] ADR: completar a redação da Microsoft ou não
-- [ ] Conferir se as regras de aspas, vírgula e campo liberado (`casos/campos.json`) saem iguais em C#
+- [x] Núcleo em C# passando nos mesmos casos de teste
+- [x] `Priva.Serilog`
+- [x] ADR: completar a redação da Microsoft ou não (ADR 0008: não)
+- [x] Conferir se as regras de aspas, vírgula e campo liberado (`casos/campos.json`) saem iguais em C# (ADR 0009)
 
 **Pronto quando:** Python e C# dão a mesma saída para todos os casos, com a mesma chave.
 
@@ -95,8 +95,10 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 5 (ADR 0005) | Lista de campos só em português; quem não a conhece pode achar que tudo está coberto | **Resolvido no Marco 7** |
 | Marco 5 (ADR 0005) | Nome em texto livre não é achado; `nome: Silva, Maria` deixa `Maria` à mostra | **Registrado como limite no README** |
 | Marco 5 | `proteger()` chamado duas vezes ignorava a segunda chamada | **Resolvido no Marco 5** |
-| Marco 5 | Regras de aspas, vírgula e campo liberado ainda não existem em C# | Marco 8 |
+| Marco 5 | Regras de aspas, vírgula e campo liberado ainda não existem em C# | **Resolvido no Marco 8** (ADR 0009) |
 | Marco 6 (ADR 0006) | Telefone sem DDD ou só com números ganha código diferente do formatado | **Registrado como limite no README** |
 | Marco 6 (ADR 0006) | Sem `PRIVA_CHAVE` ou com chave curta o log sai sem código | **Explicado no README (Marco 7)** |
 | Marco 7 | Campo com outra estrutura (`endereco: {...}`) só é ocultado até a primeira vírgula | Limite no README; rever antes da versão 1.0 |
 | Marco 7 (ADR 0007) | `name` e `address` ocultavam muito em logs que não falam de pessoas | **Resolvido:** saíram da lista padrão |
+| Marco 8 (ADR 0009) | Dígitos fora do plano básico do Unicode (`𝟎`) contam como número no Python e não no C# | Diferença conhecida; não afeta números brasileiros |
+| Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador; o SonarCloud ainda não analisa o C# | Rever antes de publicar o pacote NuGet |
