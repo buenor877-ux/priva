@@ -28,6 +28,9 @@ jobs:
           uv run --no-sync ruff format --check .
       - name: Testes
         run: uv run --no-sync pytest
+      - name: priva-guard (dado pessoal escrito nos arquivos do projeto)
+        working-directory: .
+        run: uv run --project python --no-sync python -m priva.guard
 
   csharp:
     name: C#

@@ -16,6 +16,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.scripts]
+priva-guard = "priva.guard:main"
+
 [project.urls]
 Repository = "https://github.com/buenor877-ux/priva"
 

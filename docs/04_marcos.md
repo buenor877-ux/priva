@@ -78,8 +78,8 @@ As semanas são estimativas.
 **Pronto quando:** Python e C# dão a mesma saída para todos os casos, com a mesma chave.
 
 ## Marco 9. `priva-guard`
-- [ ] Procurar dado pessoal no código e nos arquivos de teste
-- [ ] Rodar antes do commit e no GitHub Actions
+- [x] Procurar dado pessoal no código e nos arquivos de teste (`priva.guard`, ADR 0010)
+- [x] Rodar antes do commit (`--instalar-hook`) e no GitHub Actions
 
 **Pronto quando:** um commit com CPF em um arquivo de teste é barrado.
 
@@ -101,4 +101,8 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 7 | Campo com outra estrutura (`endereco: {...}`) só é ocultado até a primeira vírgula | Limite no README; rever antes da versão 1.0 |
 | Marco 7 (ADR 0007) | `name` e `address` ocultavam muito em logs que não falam de pessoas | **Resolvido:** saíram da lista padrão |
 | Marco 8 (ADR 0009) | Dígitos fora do plano básico do Unicode (`𝟎`) contam como número no Python e não no C# | Diferença conhecida; não afeta números brasileiros |
+| Marco 9 (ADR 0010) | O guard só confere arquivos de texto, linha por linha: dado dividido em duas linhas, escrito por extenso ou dentro de arquivo binário/zip não é achado | Limite no README |
+| Marco 9 (ADR 0010) | O guard não olha o histórico do Git: um CPF já commitado antes continua lá | Limite no README; para o passado, usar outra ferramenta |
+| Marco 9 (ADR 0010) | O próprio Priva precisa listar suas pastas de exemplo em `.priva-guard`, então o guard confere pouco do repositório | Aceito: o dado aqui é de mentira |
+| Marco 9 (ADR 0010) | O guard em C# não existe; ele confere qualquer arquivo, mas só se instala pelo pacote Python | Rever junto com o NuGet |
 | Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador; o SonarCloud ainda não analisa o C# | Rever antes de publicar o pacote NuGet |

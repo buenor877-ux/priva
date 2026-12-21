@@ -6,7 +6,7 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python e no Serilog (C#), com código estável opcional (marco 8). Não use em um sistema real.
+> **Em construção.** Oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python e no Serilog (C#), com código estável opcional (marco 9). Não use em um sistema real.
 
 ## Como usar
 ```python
@@ -38,6 +38,17 @@ Log.Logger = new LoggerConfiguration()
 ```
 
 Exemplo completo: [`csharp/exemplos/Cadastro`](csharp/exemplos/Cadastro/Program.cs). O C# usa os mesmos arquivos de [`casos/`](casos), e dá a mesma saída que o Python ([ADR 0009](docs/decisoes/0009-diferencas-entre-python-e-csharp.md)).
+
+### priva-guard: barrar dado pessoal no código
+Procura CPF, CNPJ, e-mail e telefone **escritos nos arquivos** (por exemplo, um CPF de verdade colado em um teste) e barra o commit. Funciona em qualquer projeto, de qualquer linguagem.
+
+```powershell
+priva-guard                    # confere todos os arquivos do Git
+priva-guard --staged           # confere só o que vai para o commit
+priva-guard --instalar-hook    # cria o pre-commit do Git
+```
+
+O valor achado nunca é mostrado, só `arquivo:linha: TIPO`. Para dado de mentira: escreva `priva-guard: ok` em um comentário da linha, ou liste o arquivo em `.priva-guard`. Veja o [ADR 0010](docs/decisoes/0010-priva-guard.md).
 
 ## Objetivo
 Proteger os logs sem perder a capacidade de investigar erros: o mesmo dado vira sempre o mesmo código.
