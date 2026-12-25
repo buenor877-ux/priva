@@ -28,17 +28,17 @@ Pacote montado e instalado em um ambiente virtual novo, com o primeiro log prote
 ## Publicar no PyPI (Leonardo faz)
 O nome `priva` estava livre em 20/12/2026 (o PyPI ainda pode recusar um nome parecido com outro). **Publicar não tem volta:** uma versão enviada não pode ser enviada de novo.
 
+Publica-se pelo GitHub Actions, **sem token** (Trusted Publishing): o PyPI aceita o pedido porque ele vem deste repositório. Publicar por token no terminal falhou várias vezes em 25/12/2026 (colagem e 403) e foi abandonado.
+
+Uma vez só:
 1. Criar a conta em pypi.org, com verificação em duas etapas.
-2. Criar um token de API. Não salvar o token em arquivo do projeto.
-3. Depois do merge, no `main` atualizado:
-   ```powershell
-   py -m uv build --project python --out-dir dist python
-   ```
-   ```powershell
-   py -m uv publish dist/*
-   ```
-   O `uv` pede o usuário (`__token__`) e o token.
-4. Trocar a instalação no `python/README.md` para `py -m pip install priva`.
+2. Em https://pypi.org/manage/account/publishing/, em "Add a new pending publisher", preencher: PyPI Project Name `priva`, Owner `buenor877-ux`, Repository name `priva`, Workflow name `publicar.yml`, Environment name `pypi`.
+
+Para publicar:
+
+3. No GitHub, aba **Actions → Publicar no PyPI → Run workflow**, na `main`.
+
+Em uma versão nova, mudar antes o número da versão em `python/pyproject.toml`.
 
 ## Quem fez o quê
 - Claude escreveu o código, os testes e os documentos.
