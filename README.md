@@ -6,9 +6,13 @@
 
 Oculta dados pessoais brasileiros **antes que sejam gravados nos logs**, em Python e C#.
 
-> **Em construção.** Oculta CPF, CNPJ, e-mail, telefone e campos marcados no `logging` do Python e no Serilog (C#), com código estável opcional (marco 9). Não use em um sistema real.
+> **Versão inicial (0.1.0).** O pacote Python está no [PyPI](https://pypi.org/project/priva/); o C# ainda não está no NuGet. Teste com os seus logs e leia os [limites](python/README.md) antes de usar em um sistema real.
 
 ## Como usar
+```powershell
+py -m pip install priva
+```
+
 ```python
 import logging
 from priva.log import proteger

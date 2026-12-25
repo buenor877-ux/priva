@@ -61,7 +61,7 @@ As semanas são estimativas.
 ## Marco 7. Publicar a versão Python
 - [x] README com o problema, a instalação e **os limites**
 - [x] Medir a lentidão (RNF03)
-- [ ] Conferir se o nome `priva` continua livre no PyPI e publicar
+- [x] Conferir se o nome `priva` continua livre no PyPI e publicar (0.1.0, em 25/12/2026)
 
 - [x] Aumentar a lista de campos padrão (nomes em inglês e mais dados pessoais) e **mostrar a lista no README**
 - [x] Regra de contexto: ocultar o valor logo depois de `cnpj` e `telefone`, mesmo com dígito errado (ADR 0004)
