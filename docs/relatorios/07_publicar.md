@@ -1,6 +1,6 @@
 # Relatório do Marco 7: Publicar a versão Python
 
-Feito em 20/12/2026 (branch `marco-7/publicar`). **Falta publicar no PyPI.**
+Feito em 20/12/2026 (branch `marco-7/publicar`). **Publicado no PyPI em 25/12/2026** (versão 0.1.0): https://pypi.org/project/priva/
 
 ## O que foi feito
 | Item | Onde |
@@ -39,6 +39,8 @@ Para publicar:
 3. No GitHub, aba **Actions → Publicar no PyPI → Run workflow**, na `main`.
 
 Em uma versão nova, mudar antes o número da versão em `python/pyproject.toml`.
+
+**Conferido depois de publicar:** em um ambiente virtual novo, `pip install priva` e `proteger()` gravaram `CPF [CPF]`. Não foi testado em outro computador.
 
 ## Quem fez o quê
 - Claude escreveu o código, os testes e os documentos.
