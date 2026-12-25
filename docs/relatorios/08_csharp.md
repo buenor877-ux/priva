@@ -38,7 +38,7 @@ dotnet run --project csharp/exemplos/Cadastro
 
 ## Limites
 - Só protege saídas do Serilog que aceitam um formatador (ADR 0008).
-- O pacote NuGet não foi publicado, e o SonarCloud ainda não analisa o C#.
+- O pacote NuGet não foi publicado. O SonarCloud passou a analisar o C# depois deste marco (`.github/workflows/sonarcloud.yml`).
 - O aviso de chave curta vai para o erro padrão (`Console.Error`), não para o log.
 
 ## Quem fez o quê
