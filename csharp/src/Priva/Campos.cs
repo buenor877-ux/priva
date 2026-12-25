@@ -56,7 +56,7 @@ public static class Campos
                 // valor entre aspas (aceita \' dentro) ou solto
                 + @"(?:(?<aspa>[""'])(?<entre_aspas>(?:\\.|(?!\k<aspa>)[^\\])*)\k<aspa>"
                 + $"|(?<solto>{valorSolto}))",
-                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, Tempo.Limite);
         });
     }
 

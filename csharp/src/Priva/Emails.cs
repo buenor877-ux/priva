@@ -7,7 +7,7 @@ public static class Emails
 {
     private static readonly Regex Procura = new(
         @"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}",
-        RegexOptions.CultureInvariant);
+        RegexOptions.CultureInvariant, Tempo.Limite);
 
     /// <summary>Troca cada e-mail do texto por [EMAIL].</summary>
     public static string Ocultar(string texto, string? chave = null) =>

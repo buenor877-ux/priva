@@ -18,7 +18,7 @@ PROCURA_TELEFONE = re.compile(rf"(?<![\d+])(?:{PAIS}{DDD}{NUMERO}|{CELULAR_SEM_D
 # Fixo sem DDD parece qualquer número: só é ocultado logo depois de uma destas palavras (ADR 0007).
 PROCURA_FIXO_COM_CONTEXTO = re.compile(
     r"(?P<antes>(?<![A-Za-z])(?:telefone|tel|fone|celular|phone)"
-    r"[\"']?\.?[ \t]*[:=]?[ \t]*[\"']?)"
+    r"[\"']?\.?[ \t]*(?:[:=][ \t]*)?[\"']?)"
     r"(?P<fixo>[2-5]\d{3}-?\d{4})(?![\d-])",
     re.IGNORECASE,
 )

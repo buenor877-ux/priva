@@ -27,7 +27,7 @@ PROCURA_CNPJ = re.compile(
 FORMATO_SEM_PONTUACAO = re.compile(CATORZE_COM_LETRAS)
 
 # A palavra "cnpj" logo antes do valor: "CNPJ 12ABC...", "cnpj: ...", "'cnpj': '...'".
-CONTEXTO_CNPJ = re.compile(r"(?<![A-Za-z])cnpj[\"']?[ \t]*[:=]?[ \t]*[\"']?$", re.IGNORECASE)
+CONTEXTO_CNPJ = re.compile(r"(?<![A-Za-z])cnpj[\"']?[ \t]*(?:[:=][ \t]*)?[\"']?$", re.IGNORECASE)
 
 # Os pesos vão de 2 a 9 da direita para a esquerda e recomeçam.
 PESOS_PRIMEIRO_DIGITO = (5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
