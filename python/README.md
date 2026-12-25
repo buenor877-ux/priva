@@ -11,10 +11,10 @@ Depois: Erro no cadastro do CPF [CPF]
 ```
 
 ## Instalação
-Precisa de Python 3.12 ou mais novo. O Priva ainda não está no PyPI; instale direto do GitHub (precisa do Git):
+Precisa de Python 3.12 ou mais novo.
 
 ```powershell
-py -m pip install "git+https://github.com/buenor877-ux/priva#subdirectory=python"
+py -m pip install priva
 ```
 
 ## Primeiro log
@@ -56,6 +56,16 @@ Com a variável de ambiente `PRIVA_CHAVE` (32 caracteres ou mais), o mesmo dado 
 ```powershell
 py -c "import secrets; print(secrets.token_hex(32))"
 ```
+
+## priva-guard: barrar dado pessoal no código
+O pacote também traz um comando que procura CPF, CNPJ, e-mail e telefone **escritos nos arquivos** de um repositório Git e barra o commit.
+
+```powershell
+priva-guard                    # confere todos os arquivos do Git
+priva-guard --instalar-hook    # passa a conferir antes de cada commit
+```
+
+Para aceitar um dado de mentira, escreva `priva-guard: ok` em um comentário na linha, ou liste o arquivo em `.priva-guard`. Ele confere o texto linha por linha e não olha o histórico do Git.
 
 ## Limites
 - **Não garante que uma empresa cumpre a LGPD.** Ajuda a reduzir o risco.
