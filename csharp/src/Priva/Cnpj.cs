@@ -10,15 +10,15 @@ public static class Cnpj
 
     private static readonly Regex Procura = new(
         $@"(?<![0-9A-Za-z])(?:{Caractere}{{2}}\.{Caractere}{{3}}\.{Caractere}{{3}}/{Caractere}{{4}}-\d{{2}}|\d{{14}}|{Caractere}{{12}}\d{{2}})(?![0-9A-Za-z])",
-        RegexOptions.CultureInvariant);
+        RegexOptions.CultureInvariant, Tempo.Limite);
 
     private static readonly Regex FormatoSemPontuacao = new(
-        $@"\A{Caractere}{{12}}\d{{2}}\z", RegexOptions.CultureInvariant);
+        $@"\A{Caractere}{{12}}\d{{2}}\z", RegexOptions.CultureInvariant, Tempo.Limite);
 
     // A palavra "cnpj" logo antes do valor: "CNPJ 12ABC...", "cnpj: ...", "'cnpj': '...'".
     private static readonly Regex ContextoCnpj = new(
-        @"(?<![A-Za-z])cnpj[""']?[ \t]*[:=]?[ \t]*[""']?$",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        @"(?<![A-Za-z])cnpj[""']?[ \t]*(?:[:=][ \t]*)?[""']?$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, Tempo.Limite);
 
     private static readonly int[] PesosPrimeiroDigito = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
     private static readonly int[] PesosSegundoDigito = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];

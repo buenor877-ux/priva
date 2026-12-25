@@ -9,7 +9,7 @@ public static class Cpf
     // (?<!\d) e (?!\d): não pode haver outro número colado antes ou depois.
     private static readonly Regex Procura = new(
         @"(?<!\d)(?:\d{3}\.\d{3}\.\d{3}-\d{2}|\d{11}|\d{3} \d{3} \d{3} \d{2})(?!\d)",
-        RegexOptions.CultureInvariant);
+        RegexOptions.CultureInvariant, Tempo.Limite);
 
     /// <summary>Calcula o dígito verificador, dados os 9 ou 10 primeiros números.</summary>
     internal static int CalcularDigito(string numeros, int pesoInicial)

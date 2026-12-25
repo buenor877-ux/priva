@@ -11,13 +11,13 @@ public static class Telefone
     private const string CelularSemDdd = @"9\d{4}-\d{4}";
 
     private static readonly Regex Procura = new(
-        $@"(?<![\d+])(?:{Pais}{Ddd}{Numero}|{CelularSemDdd})(?!\d)", RegexOptions.CultureInvariant);
+        $@"(?<![\d+])(?:{Pais}{Ddd}{Numero}|{CelularSemDdd})(?!\d)", RegexOptions.CultureInvariant, Tempo.Limite);
 
     // Fixo sem DDD parece qualquer número: só é ocultado logo depois de uma destas palavras (ADR 0007).
     private static readonly Regex FixoComContexto = new(
-        @"(?<antes>(?<![A-Za-z])(?:telefone|tel|fone|celular|phone)[""']?\.?[ \t]*[:=]?[ \t]*[""']?)"
+        @"(?<antes>(?<![A-Za-z])(?:telefone|tel|fone|celular|phone)[""']?\.?[ \t]*(?:[:=][ \t]*)?[""']?)"
         + @"(?<fixo>[2-5]\d{3}-?\d{4})(?![\d-])",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, Tempo.Limite);
 
     /// <summary>"(45) 99999-0000" e "+55 45 99999-0000" viram "45999990000".</summary>
     internal static string SoNumerosSemPais(string telefone)
