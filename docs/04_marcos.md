@@ -106,4 +106,5 @@ Cada problema achado em um marco entra aqui e no marco onde será resolvido. Ass
 | Marco 9 (ADR 0010) | O próprio Priva precisa listar suas pastas de exemplo em `.priva-guard`, então o guard confere pouco do repositório | Aceito: o dado aqui é de mentira |
 | Marco 9 (ADR 0010) | O guard em C# não existe; ele confere qualquer arquivo, mas só se instala pelo pacote Python | Rever junto com o NuGet |
 | Publicação | Publicar no PyPI com token pelo terminal falhou várias vezes | **Resolvido:** workflow `publicar.yml`, sem token |
-| Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador; o SonarCloud ainda não analisa o C# | Rever antes de publicar o pacote NuGet |
+| Marco 8 (ADR 0008) | Só protege saídas do Serilog que aceitam um formatador | Rever antes de publicar o pacote NuGet |
+| Marco 8 | O SonarCloud não analisava o C# | **Resolvido depois do Marco 9:** `sonarcloud.yml` usa o SonarScanner for .NET; o `sonar-project.properties` saiu |

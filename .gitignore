@@ -17,3 +17,4 @@ obj/
 # Segredos e logs: nunca vão para o Git
 .env
 *.log
+TestResults/

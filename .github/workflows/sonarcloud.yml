@@ -1,3 +1,7 @@
+# Analisa Python e C# no mesmo projeto do SonarCloud.
+# O C# só é analisado pelo SonarScanner for .NET, que acompanha a compilação:
+# "begin", compilar e testar, "end". Ele não lê sonar-project.properties,
+# então as configurações ficam todas aqui.
 name: SonarCloud
 
 on:
@@ -27,13 +31,36 @@ jobs:
         if: env.SONAR_TOKEN != ''
         with:
           python-version: "3.14"
+      - uses: actions/setup-dotnet@v5
+        if: env.SONAR_TOKEN != ''
+        with:
+          dotnet-version: "10.0.x"
 
-      - name: Testar com cobertura
+      - name: Testar o Python com cobertura
         if: env.SONAR_TOKEN != ''
         run: |
           uv sync --locked --no-build --project python
           uv run --no-sync --project python pytest python --cov=priva --cov-config=python/pyproject.toml --cov-report=xml:coverage.xml
 
-      - name: Enviar análise
+      - name: Iniciar a análise
         if: env.SONAR_TOKEN != ''
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        run: |
+          dotnet tool install dotnet-sonarscanner --version 12.2.0 --tool-path "$RUNNER_TEMP/sonar"
+          "$RUNNER_TEMP/sonar/dotnet-sonarscanner" begin \
+            /o:buenor877-ux \
+            /k:buenor877-ux_priva \
+            /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.projectBaseDir="$GITHUB_WORKSPACE" \
+            /d:sonar.python.version=3.14 \
+            /d:sonar.python.coverage.reportPaths=coverage.xml \
+            /d:sonar.cs.opencover.reportsPaths="csharp/**/coverage.opencover.xml" \
+            /d:sonar.test.inclusions="python/tests/**" \
+            /d:sonar.exclusions="casos/**,docs/**,python/exemplos/**,python/medicao/**,csharp/exemplos/**"
+
+      - name: Compilar e testar o C# com cobertura
+        if: env.SONAR_TOKEN != ''
+        run: dotnet test csharp/Priva.sln --configuration Release --collect:"XPlat Code Coverage;Format=opencover"
+
+      - name: Enviar a análise
+        if: env.SONAR_TOKEN != ''
+        run: '"$RUNNER_TEMP/sonar/dotnet-sonarscanner" end /d:sonar.token="$SONAR_TOKEN"'
