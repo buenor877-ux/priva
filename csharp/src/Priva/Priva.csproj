@@ -5,7 +5,15 @@
     <Description>Oculta dados pessoais brasileiros antes que sejam gravados nos logs (núcleo).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/buenor877-ux/priva</RepositoryUrl>
+    <Authors>Leonardo Henrique Bueno</Authors>
+    <PackageProjectUrl>https://github.com/buenor877-ux/priva</PackageProjectUrl>
+    <PackageTags>lgpd;cpf;cnpj;privacidade;log</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="Priva.Tests" />

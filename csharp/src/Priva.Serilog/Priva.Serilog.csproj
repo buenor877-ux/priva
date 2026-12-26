@@ -5,7 +5,15 @@
     <Description>Liga o Priva ao Serilog: oculta dados pessoais antes que o log seja gravado.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/buenor877-ux/priva</RepositoryUrl>
+    <Authors>Leonardo Henrique Bueno</Authors>
+    <PackageProjectUrl>https://github.com/buenor877-ux/priva</PackageProjectUrl>
+    <PackageTags>lgpd;cpf;cnpj;privacidade;log;serilog</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Serilog" Version="4.2.0" />

@@ -1,0 +1,37 @@
+# Publica os pacotes Priva e Priva.Serilog no NuGet, sem chave guardada (Trusted Publishing).
+# Roda só quando alguém clica em "Run workflow", e só na main.
+name: Publicar no NuGet
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    name: Publicar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write # prova para o NuGet que o pedido vem deste repositório
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Testes antes de publicar
+        run: dotnet test csharp/Priva.sln --configuration Release
+      - name: Montar os pacotes
+        run: dotnet pack csharp/Priva.sln --configuration Release --output artifacts
+      - name: Entrar no NuGet (chave temporária)
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }} # nome do perfil no nuget.org, não o e-mail
+      - name: Publicar
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
